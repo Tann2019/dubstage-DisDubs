@@ -131,6 +131,63 @@ class AppSmoke(unittest.TestCase):
         self.app.dirty = False
         self.app.destroy()
 
+    def test_check_for_updates_button(self):
+        from unittest import mock
+        app, upd = self.app, self.m.upd
+
+        def run(answer):
+            self.dlg.seen.clear()
+            with mock.patch.object(upd, "check_latest", answer), \
+                    mock.patch.object(self.m, "save_cfg", lambda cfg: None):
+                app.check_updates_now()
+                end = time.time() + 5
+                while app._upd_checking and time.time() < end:
+                    app.update()
+                    time.sleep(0.02)
+            return self.dlg.kinds()
+
+        newer = {"tag": "v99.0.0", "version": "99.0.0", "newer": True,
+                 "zip": "", "page": "", "notes": ""}
+        app.upd_dismissed = True             # auch nach "Spaeter" / even after "Later"
+        self.assertEqual(run(lambda: newer), [])
+        self.assertIs(app.upd_info, newer)
+        self.assertTrue(app.banner.winfo_children())
+        same = dict(newer, tag="v" + upd.VERSION, version=upd.VERSION, newer=False)
+        self.assertIn("showinfo", run(lambda: same))
+
+        def offline():
+            raise upd.UpdateError("no network")
+        self.assertIn("showwarning", run(offline))
+        self.assertEqual(str(app.updchk_btn.cget("state")), "normal")
+
+    def test_disdubs_guide(self):
+        app, m = self.app, self.m
+        app._show_guide()
+        win = app._guide_win
+        app.update()
+        self.assertTrue(win.winfo_exists())
+
+        def texts(w):
+            out = []
+            for c in w.winfo_children():
+                try:
+                    out.append(str(c.cget("text")))
+                except Exception:
+                    pass
+                out.extend(texts(c))
+            return out
+        shown = "\n".join(texts(win))
+        for n in range(1, app.GUIDE_STEPS + 1):
+            self.assertIn(m.t("guide_%dt" % n), shown)
+        app._show_guide()                     # kein zweites Fenster / no second window
+        self.assertIs(app._guide_win, win)
+        # jede Anleitung gibt es in beiden Sprachen / both languages for every step
+        for n in range(1, app.GUIDE_STEPS + 1):
+            for key in ("guide_%dt" % n, "guide_%d" % n):
+                de, en = m.T[key]
+                self.assertTrue(de and en and de != en, key)
+        win.destroy()
+
     def test_no_limit_on_tracks(self):
         # Frueher war bei acht Spuren Schluss / there used to be a cap at 8
         app = self.app

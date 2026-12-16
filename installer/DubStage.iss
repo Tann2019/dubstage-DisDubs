@@ -184,7 +184,13 @@ Type: files; Name: "{app}\*.bat"
 const
   FfmpegUrl1 = 'https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip';
   FfmpegUrl2 = 'https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip';
-  PipArgs = '-m pip install --upgrade --disable-pip-version-check --no-warn-script-location --progress-bar off ';
+  { Ohne --upgrade: Steht Demucs oder die Spracherkennung schon da (erneutes
+    Setup ueber eine Installation), ist pip sofort fertig, statt ein neueres
+    PyTorch (bis ~2 GB) zu laden. Nur yt-dlp wird ausdruecklich erneuert.
+    Without --upgrade: when Demucs or speech recognition is already there
+    (setup run again over an install), pip is done at once instead of
+    fetching a newer PyTorch. Only yt-dlp is upgraded on purpose. }
+  PipArgs = '-m pip install --disable-pip-version-check --no-warn-script-location --progress-bar off ';
 
 var
   DownloadPage: TDownloadWizardPage;
@@ -319,7 +325,7 @@ begin
 
     { yt-dlp muss mit YouTube Schritt halten - frisch holen. Ohne Netz bleibt
       die mitgelieferte Fassung, das ist kein Fehler. }
-    RunPip(CustomMessage('StatusBase'), '--retries 1 --timeout 20 yt-dlp');
+    RunPip(CustomMessage('StatusBase'), '--upgrade --retries 1 --timeout 20 yt-dlp');
 
     if WizardIsComponentSelected('demucs') then
       if not RunPip(CustomMessage('StatusDemucs'),

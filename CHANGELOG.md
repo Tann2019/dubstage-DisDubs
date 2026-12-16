@@ -7,13 +7,30 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.3] - 2026-12-15
+
 ### Added
 
+- **A step-by-step DisDubs guide in DubForge.** *DisDubs guide* in the header
+  walks through making a scene for DisDubs: loading and trimming it, one track
+  per character, the naming rules DisDubs casts parts by, subtitles, building
+  and zipping, and adding the zip in the DisDubs lobby.
+- **"Check for updates" in DubForge's header** asks GitHub right away, even
+  after *Later* on the banner, and says so when you are already up to date or
+  GitHub can't be reached.
 - **DubStage points to DisDubs.** The pack menu has a strip above the
   microphone row, *Dub it with friends - on DisDubs*, with a button that opens
   [disdubs.com](https://disdubs.com). The finished-scene screen has a
   *With friends on DisDubs* button. The strip takes no pack card away, even at
   the smallest window size.
+
+### Changed
+
+- DubForge and DubStage look for updates on their own every hour instead of
+  every six hours.
+- **Running the setup again is quick.** It no longer upgrades Demucs or speech
+  recognition that are already installed (which could pull a new PyTorch of up
+  to 2 GB); only yt-dlp is refreshed on purpose.
 
 ### Fixed
 
@@ -618,7 +635,8 @@ switchable at runtime.
   clip lengths it lands one sample short, which previously raised mid-playback
   and froze the interface.
 
-[Unreleased]: https://github.com/Tann2019/dubstage-DisDubs/compare/v1.6.2...HEAD
+[Unreleased]: https://github.com/Tann2019/dubstage-DisDubs/compare/v1.6.3...HEAD
+[1.6.3]: https://github.com/Tann2019/dubstage-DisDubs/compare/v1.6.2...v1.6.3
 [1.6.2]: https://github.com/Tann2019/dubstage-DisDubs/compare/v1.6.1...v1.6.2
 [1.6.1]: https://github.com/Tann2019/dubstage-DisDubs/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/Tann2019/dubstage-DisDubs/compare/v1.5.0...v1.6.0

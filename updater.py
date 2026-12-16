@@ -36,7 +36,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 # ------------------------------------------------------------------ Eckdaten
-VERSION = "1.6.2"
+VERSION = "1.6.3"
 REPO = "Tann2019/dubstage-DisDubs"   # dieser Fork / this fork
 
 API_LATEST = "https://api.github.com/repos/%s/releases/latest" % REPO
@@ -45,7 +45,7 @@ UA = "DubStage-Updater/%s (+https://github.com/%s)" % (VERSION, REPO)
 
 TIMEOUT = 12                       # Sekunden pro Anfrage
 MAX_ZIP = 80 * 1024 * 1024         # 80 MB - das Projekt liegt weit darunter
-CHECK_EVERY = 6 * 3600             # hoechstens alle 6 Stunden nachfragen
+CHECK_EVERY = 3600                 # hoechstens stuendlich von selbst nachfragen
 
 # Nur diese Hosts liefern bei GitHub Releases aus.
 ALLOWED_HOSTS = ("api.github.com", "github.com", "codeload.github.com",

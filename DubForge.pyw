@@ -318,6 +318,139 @@ T = {
                      "Double-click\tplay the clip\n"
                      "Right-click\ttrack and clip options; on the wave: trim the scene"),
     "help":         ("Hilfe", "Help"),
+    "guide_btn":    ("Anleitung fuer DisDubs", "DisDubs guide"),
+    "guide_t":      ("Eine Szene fuer DisDubs bauen", "Making a scene for DisDubs"),
+    "guide_intro":  ("DisDubs gibt jeder Figur einer Szene eine eigene Rolle, damit "
+                     "Freunde je eine uebernehmen und zusammen aufnehmen koennen. "
+                     "Welche Figuren es gibt, liest DisDubs aus den Namen deiner "
+                     "Spuren. So geht's:",
+                     "DisDubs gives every character in a scene their own part, so "
+                     "friends can each take one and record together. It works out "
+                     "the characters from your track names. Here's how:"),
+    "guide_1t":     ("Szene laden", "Load the scene"),
+    "guide_1":      ("In Schritt 1 einen YouTube-Link einfuegen oder eine Videodatei "
+                     "waehlen.\n"
+                     "• Mit Von / Bis nur die Szene ausschneiden. DisDubs nimmt auf "
+                     "freien Servern Szenen bis 3:00 an (mit Studio bis 10:00, mit "
+                     "Studio Pro bis 20:00).\n"
+                     "• \"Stimmen von Musik trennen\" angehakt lassen. Das ergibt die "
+                     "Musik ohne Stimmen, ueber die alle aufnehmen. Ohne sie laeuft "
+                     "in DisDubs keine Musik unter der Aufnahme.\n"
+                     "• \"Laden und analysieren\" klicken. Alles laeuft auf deinem PC; "
+                     "beim ersten Mal wird das Trennmodell geladen, das dauert "
+                     "laenger.",
+                     "Paste a YouTube link or pick a video file in step 1.\n"
+                     "• Use From / To to cut out just the scene. DisDubs takes scenes "
+                     "up to 3:00 on free servers (10:00 with Studio, 20:00 with "
+                     "Studio Pro).\n"
+                     "• Leave \"Separate vocals from music\" ticked. That makes the "
+                     "music-only track everyone records over. Without it there is "
+                     "no music under the recording in DisDubs.\n"
+                     "• Click \"Load and analyse\". Everything runs on your PC; the "
+                     "first run downloads the separation model, so it takes longer."),
+    "guide_2t":     ("Eine Spur je Figur", "One track per character"),
+    "guide_2":      ("DubForge zerlegt den Dialog in Clips. Jetzt festlegen, wer "
+                     "welchen spricht.\n"
+                     "• Fuer jede Figur einmal \"+ Spur\" klicken und dann links "
+                     "doppelt auf den Spurnamen klicken, um ihn umzubenennen, z.B. "
+                     "\"Snake\" und \"Otacon\".\n"
+                     "• Jeden Clip in die Spur der Figur ziehen, die ihn spricht - "
+                     "oder den Clip waehlen und Pfeil hoch / runter druecken.\n"
+                     "• Mit der Leertaste oder einem Doppelklick anhoeren, wer "
+                     "spricht.",
+                     "DubForge splits the dialogue into clips. Now say who speaks "
+                     "each one.\n"
+                     "• Click \"+ Track\" once per character, then double-click a "
+                     "track's name on the left to rename it, e.g. \"Snake\" and "
+                     "\"Otacon\".\n"
+                     "• Drag each clip into the track of the character who says it, "
+                     "or select it and press Up / Down.\n"
+                     "• Press Space or double-click a clip to hear who's speaking."),
+    "guide_3t":     ("Namensregeln, auf die es ankommt", "Naming rules that matter"),
+    "guide_3":      ("Nur wenn die Namen diese Regeln einhalten, teilt DisDubs die "
+                     "Szene in Rollen auf. Sonst wird die ganze Szene EINE Rolle "
+                     "fuer eine Person.\n"
+                     "• Jede Spur anders nennen. Zwei Spuren mit demselben Namen "
+                     "(auch nur anders gross geschrieben) zaehlen als eine Figur.\n"
+                     "• Hoechstens halb so viele Figuren wie Clips: 12 Clips "
+                     "vertragen bis zu 6 Figuren. Bei 8 Clips oder weniger reicht "
+                     "es, wenn eine Figur mehr als einmal spricht. Ab 11 Figuren "
+                     "braucht jede im Schnitt 4 Clips.\n"
+                     "• Namen hoechstens 40 Zeichen lang, mit Buchstaben oder "
+                     "Ziffern.\n"
+                     "• Spuren, die noch \"Stimme\" oder \"Sprecher 2\" heissen, "
+                     "richtig benennen.",
+                     "DisDubs only splits the scene into parts when the names follow "
+                     "these rules. Otherwise the whole scene becomes ONE part for "
+                     "one person.\n"
+                     "• Give every track a different name. Two tracks with the same "
+                     "name (even with different capitals) count as one character.\n"
+                     "• At most half as many characters as clips: 12 clips allow up "
+                     "to 6 characters. With 8 clips or fewer it's enough that one "
+                     "character speaks more than once. Past 10 characters, each "
+                     "needs 4 clips on average.\n"
+                     "• Keep names to 40 characters or fewer, with letters or "
+                     "numbers in them.\n"
+                     "• Rename any track still called \"Voice\" or \"Speaker 2\"."),
+    "guide_4t":     ("Untertitel und Feinschnitt", "Subtitles and trimming"),
+    "guide_4":      ("• Jede Zeile ins Feld \"Untertitel\" tippen - das lesen die "
+                     "anderen beim Aufnehmen. Enter speichert und springt zum "
+                     "naechsten Clip.\n"
+                     "• \"Untertitel ▾\" fuellt sie auch automatisch: von YouTube, "
+                     "aus einer SRT/VTT-Datei oder aus dem Ton erkannt.\n"
+                     "• Raender eines Clips ziehen kuerzt ihn, S teilt ihn, Entf "
+                     "loescht ihn. Strg+Z macht es rueckgaengig.",
+                     "• Type each line into the Subtitle box. That's what people "
+                     "read while they record. Enter saves and jumps to the next "
+                     "clip.\n"
+                     "• \"Subtitles ▾\" can fill them in for you: from YouTube, from "
+                     "an SRT/VTT file, or recognised from the audio.\n"
+                     "• Drag a clip's edges to trim it, S splits it, Del removes "
+                     "it. Ctrl+Z undoes."),
+    "guide_5t":     ("Bauen und zippen", "Build and zip"),
+    "guide_5":      ("• In Schritt 3 \"Mit Video\" angehakt lassen (DisDubs braucht "
+                     "das Video), einen Pack-Namen eingeben und \"Pack bauen\" "
+                     "klicken.\n"
+                     "• Listet DubForge vorher Probleme auf: lesen. Genau daran "
+                     "wuerde DisDubs scheitern.\n"
+                     "• Danach steht im Fenster \"DisDubs: N Rolle(n)\". Die Zahl "
+                     "sollte zu deinen Figuren passen. Steht dort 1, die "
+                     "Namensregeln pruefen.\n"
+                     "• \"Als ZIP fuer DisDubs\" klicken.",
+                     "• In step 3, keep \"With video\" ticked (DisDubs needs the "
+                     "video), give the pack a name and click \"Build pack\".\n"
+                     "• If DubForge lists problems first, read them. They're "
+                     "exactly what DisDubs would trip over.\n"
+                     "• When it's done, the window shows \"DisDubs: N part(s)\". "
+                     "That number should match your characters. If it says 1, "
+                     "check the naming rules.\n"
+                     "• Click \"Zip for DisDubs\"."),
+    "guide_6t":     ("In DisDubs hinzufuegen", "Add it in DisDubs"),
+    "guide_6":      ("• In der DisDubs-Aktivitaet auf Discord in der Lobby "
+                     "\"+ Add a scene\" klicken und die .zip hineinziehen. Nicht "
+                     "entpacken.\n"
+                     "• DisDubs wandelt sie im Hintergrund um (etwa eine Minute je "
+                     "Minute Szene), und alle im Raum sehen sie gleichzeitig "
+                     "auftauchen.\n"
+                     "• Steht dort \"This server limits who can add scenes\", einen "
+                     "Server-Admin fragen.",
+                     "• In the DisDubs activity on Discord, click \"+ Add a scene\" "
+                     "in the lobby and drop the .zip in. Don't unzip it.\n"
+                     "• DisDubs converts it in the background (about a minute per "
+                     "minute of scene), and everyone in the room sees it appear at "
+                     "the same time.\n"
+                     "• If it says \"This server limits who can add scenes\", ask a "
+                     "server admin."),
+    "guide_keys":   ("Tastatur und Maus", "Keyboard and mouse"),
+    "upd_check_btn": ("Nach Updates suchen", "Check for updates"),
+    "upd_checking": ("Suche nach Updates ...", "Checking for updates ..."),
+    "upd_latest_t": ("Aktuell", "Up to date"),
+    "upd_latest":   ("DubForge %s ist die neueste Version.",
+                     "DubForge %s is the latest version."),
+    "upd_unreach":  ("GitHub war nicht zu erreichen:\n%s\n\nInternet pruefen "
+                     "und spaeter noch einmal versuchen.",
+                     "Could not reach GitHub:\n%s\n\nCheck the internet "
+                     "connection and try again later."),
     "cancel":       ("Abbrechen", "Cancel"),
     "st_cancelled": ("Abgebrochen.", "Cancelled."),
     "dlg_abort_t":  ("Es laeuft noch etwas", "Something is still running"),
@@ -1221,6 +1354,93 @@ class App(tk.Tk):
         win.bind("<Escape>", lambda e: win.destroy())
         win.focus_set()
 
+    GUIDE_STEPS = 6
+
+    def _show_guide(self):
+        """Schritt fuer Schritt zur fertigen DisDubs-Szene, vor allem die
+        Namensregeln, nach denen DisDubs die Rollen verteilt.
+        Step by step to a finished DisDubs scene, above all the naming rules
+        DisDubs casts parts by."""
+        old = getattr(self, "_guide_win", None)
+        if old is not None and old.winfo_exists():
+            old.lift()
+            old.focus_set()
+            return
+        win = tk.Toplevel(self)
+        self._guide_win = win
+        win.title(t("guide_t"))
+        win.configure(bg=PAGE)
+        win.transient(self)
+        h = min(px(760), max(px(360), self.winfo_screenheight() - px(120)))
+        win.geometry("%dx%d" % (px(620), h))
+        win.minsize(px(440), px(320))
+
+        act = ttk.Frame(win, style="Page.TFrame",
+                        padding=(px(16), px(10), px(16), px(14)))
+        act.pack(side="bottom", fill="x")
+        ttk.Button(act, text=t("keys_close"), style="Accent.TButton",
+                   command=win.destroy).pack(side="right")
+        ttk.Button(act, text=t("guide_keys"), style="PageGhost.TButton",
+                   command=self._show_keys).pack(side="right", padx=(0, px(8)))
+
+        host = ttk.Frame(win, style="Page.TFrame")
+        host.pack(fill="both", expand=True)
+        cv = tk.Canvas(host, bg=PAGE, highlightthickness=0, takefocus=0,
+                       yscrollincrement=px(20))
+        bar = ttk.Scrollbar(host, orient="vertical", command=cv.yview,
+                            style="Page.Vertical.TScrollbar")
+        bar.pack(side="right", fill="y", padx=(0, px(2)), pady=px(2))
+        cv.pack(side="left", fill="both", expand=True)
+        cv.configure(yscrollcommand=bar.set)
+        body = ttk.Frame(cv, style="Page.TFrame",
+                         padding=(px(16), px(14), px(12), px(4)))
+        item = cv.create_window((0, 0), window=body, anchor="nw")
+        labels = []
+
+        def geom(_e=None):
+            w = max(1, cv.winfo_width())
+            cv.itemconfigure(item, width=w)
+            # Textbreite mitziehen: Rand der Seite + Karte + Aufzaehlung
+            # wrap with the window: page + card padding + bullet column
+            for lbl, inset in labels:
+                lbl.configure(wraplength=max(px(200), w - inset))
+            cv.configure(scrollregion=(0, 0, w, body.winfo_reqheight()))
+        cv.bind("<Configure>", geom)
+        body.bind("<Configure>", geom)
+
+        def wheel(e):
+            cv.yview_scroll(-1 if getattr(e, "delta", 0) > 0 else 1, "units")
+        win.bind("<MouseWheel>", wheel)
+
+        head = ttk.Frame(body, style="Page.TFrame")
+        head.pack(fill="x", pady=(0, px(8)))
+        self._mark(head).pack(side="left", padx=(0, px(10)))
+        ttk.Label(head, text=t("guide_t"), style="Head.TLabel").pack(side="left")
+        intro = ttk.Label(body, text=t("guide_intro"), style="Page.TLabel",
+                          justify="left")
+        intro.pack(anchor="w", fill="x", pady=(0, px(12)))
+        labels.append((intro, px(40)))
+
+        card_in = px(16 + 12 + 32 + 4)           # Seite + Karte / page + card
+        for n in range(1, self.GUIDE_STEPS + 1):
+            step, _head = self._card(body, n, t("guide_%dt" % n))
+            for line in t("guide_%d" % n).split("\n"):
+                if line.startswith("• "):
+                    row = ttk.Frame(step)
+                    row.pack(fill="x", pady=(px(3), 0))
+                    ttk.Label(row, text="•", foreground=AMBER).pack(
+                        side="left", anchor="n", padx=(px(2), px(8)))
+                    lbl = ttk.Label(row, text=line[2:], justify="left")
+                    lbl.pack(side="left", fill="x", expand=True)
+                    labels.append((lbl, card_in + px(20)))
+                else:
+                    lbl = ttk.Label(step, text=line, justify="left")
+                    lbl.pack(anchor="w", fill="x", pady=(0, px(2)))
+                    labels.append((lbl, card_in))
+
+        win.bind("<Escape>", lambda e: win.destroy())
+        win.focus_set()
+
     def _swatch(self, col):
         """Kleines Farbquadrat je Sprecher fuer die Liste / speaker swatch."""
         cache = self.__dict__.setdefault("_swatches", {})
@@ -1282,6 +1502,12 @@ class App(tk.Tk):
                   style="PageDim.TLabel").pack(side="right", padx=(0, px(8)))
         ttk.Button(top, text=t("help"), style="PageGhost.TButton",
                    command=self._show_keys).pack(side="right", padx=(0, px(16)))
+        ttk.Button(top, text=t("guide_btn"), style="PageGhost.TButton",
+                   command=self._show_guide).pack(side="right", padx=(0, px(4)))
+        self.updchk_btn = ttk.Button(top, text=t("upd_check_btn"),
+                                     style="PageGhost.TButton",
+                                     command=self.check_updates_now)
+        self.updchk_btn.pack(side="right", padx=(0, px(4)))
         # Warnzeile fuer fehlende Werkzeuge / warning row for missing tools
         self.warn_lbl = ttk.Label(root, text="", style="Warn.TLabel")
 
@@ -1651,6 +1877,47 @@ class App(tk.Tk):
             self.msgq.put(("update", info))
         threading.Thread(target=work, daemon=True).start()
 
+    def check_updates_now(self):
+        """Von Hand nachsehen - unabhaengig davon, wann zuletzt gefragt wurde.
+        Check by hand, whenever the last automatic check was."""
+        if getattr(self, "_upd_checking", False):
+            return
+        self._upd_checking = True
+        try:
+            self.updchk_btn.configure(state="disabled")
+        except Exception:
+            pass
+        self.status.configure(text=t("upd_checking"))
+
+        def work():
+            try:
+                self.msgq.put(("update_manual", upd.check_latest()))
+            except Exception as e:
+                self.msgq.put(("update_manual", {"error": str(e)}))
+        threading.Thread(target=work, daemon=True).start()
+
+    def _on_manual_check(self, info):
+        self._upd_checking = False
+        try:
+            self.updchk_btn.configure(state="normal")
+        except Exception:
+            pass
+        if not self.busy:
+            self.status.configure(text=t("ready"))
+        if info.get("error"):
+            messagebox.showwarning(t("upd_check_btn"), t("upd_unreach", info["error"]))
+            return
+        upd.note_checked(self.cfg)
+        self.cfg["upd_cache"] = info
+        save_cfg(self.cfg)
+        if info.get("newer"):
+            self.upd_dismissed = False
+            self.upd_info = info
+            self._show_banner()
+            self.vcanvas.yview_moveto(0)
+        else:
+            messagebox.showinfo(t("upd_latest_t"), t("upd_latest", upd.VERSION))
+
     def _show_banner(self):
         info = self.upd_info
         b = getattr(self, "banner", None)
@@ -2017,6 +2284,8 @@ class App(tk.Tk):
             if payload.get("newer") and not self.upd_dismissed:
                 self.upd_info = payload
                 self._show_banner()
+        elif kind == "update_manual":
+            self._on_manual_check(payload)
         elif kind == "upd_say":
             self._upd_say(payload)
         elif kind == "upd_quit":
