@@ -7,6 +7,14 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **DubStage points to DisDubs.** The pack menu has a strip above the
+  microphone row, *Dub it with friends - on DisDubs*, with a button that opens
+  [disdubs.com](https://disdubs.com). The finished-scene screen has a
+  *With friends on DisDubs* button. The strip takes no pack card away, even at
+  the smallest window size.
+
 ### Fixed
 
 - **Merged upstream 1.3.1 and 1.3.2 (xmrius/dubstage).**

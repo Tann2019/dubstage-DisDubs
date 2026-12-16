@@ -296,6 +296,17 @@ class I18n(unittest.TestCase):
         spec.loader.exec_module(mod)
         self.assertEqual(self._pairs(mod.T, "T"), [])
 
+    def test_dubstage_strings_and_disdubs_link(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "dubstage_app_i18n", os.path.join(os.path.dirname(HERE), "DubStage.pyw"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.assertEqual(self._pairs(mod.T, "T"), [])
+        self.assertEqual(mod.DISDUBS_URL, "https://disdubs.com")
+        for key in ("dd_head", "dd_sub", "dd_open", "dd_finale"):
+            self.assertIn(key, mod.T)
+
 
 class PackFiles(unittest.TestCase):
 

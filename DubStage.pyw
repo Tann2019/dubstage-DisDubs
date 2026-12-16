@@ -30,6 +30,9 @@ import appwin
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 CFG_PATH = os.path.join(APP_DIR, "dubstage_settings.json")
 OUT_DIR = os.path.join(APP_DIR, "dubs")
+# DisDubs: dieselben Packs, aber mit Freunden in Discord.
+# DisDubs: the same packs, played with friends in Discord.
+DISDUBS_URL = "https://disdubs.com"
 
 try:
     from PIL import Image, ImageTk
@@ -138,6 +141,17 @@ T = {
     "err":        ("Fehler", "Error"),
     "quiet_hint": ("sehr leise - lauter sprechen", "very quiet - speak up"),
 
+    # --- DisDubs
+    "dd_head":    ("Mit Freunden einsprechen - auf DisDubs",
+                   "Dub it with friends - on DisDubs"),
+    "dd_sub":     ("Jeder übernimmt eine Rolle, und ihr nehmt die Szene "
+                   "zusammen im Discord-Sprachkanal auf.",
+                   "Everyone takes a part and you record the scene together "
+                   "in a Discord voice channel."),
+    "dd_open":    ("DisDubs öffnen  ↗", "Open DisDubs  ↗"),
+    "dd_finale":  ("Mit Freunden auf DisDubs  ↗",
+                   "With friends on DisDubs  ↗"),
+
     # --- Update
     "upd_head":   ("Version %s ist da", "Version %s is out"),
     "upd_sub":    ("Du hast %s", "You have %s"),
@@ -221,6 +235,7 @@ class Button(object):
         "primary": (ACC, ACC_HI, "#ffffff"),
         "record":  (RED, RED_HI, "#2b0710"),
         "go":      (TEAL, TEAL_HI, "#062a20"),
+        "promo":   (GOLD, "#ffd98f", "#2b1d00"),
         "ghost":   (PANEL_HI, EDGE, TXT),
         "flat":    ("", "", DIM),
     }
@@ -526,7 +541,8 @@ class Game(tk.Tk):
         list_x0, list_x1 = 70, w - 70
         card_h, gap = 86, 12
         top = 196 + off
-        avail = h - top - 210
+        # Platz fuer den DisDubs-Streifen ueber der Mikrofonzeile.
+        avail = h - top - 210 - 68
         per_page = max(1, int(avail // (card_h + gap)))
         self.menu_scroll = max(0, min(self.menu_scroll,
                                       max(0, len(self.packs) - per_page)))
@@ -580,6 +596,9 @@ class Game(tk.Tk):
                                              len(self.packs)),
                            fill=DIM, font=("Segoe UI", 9))
 
+        # ---- DisDubs-Streifen
+        self._draw_disdubs_strip(cv, w, h - 236)
+
         # ---- Mikrofonzeile
         my = h - 168
         round_rect(cv, 70, my, w - 70, my + 66, r=16, fill=PANEL, outline=EDGE)
@@ -619,6 +638,28 @@ class Game(tk.Tk):
         start.set_enabled(bool(self.packs) and self.mic.available and HAVE_PIL)
         self.status_item = cv.create_text(w / 2, by + 22, text="", fill=DIM,
                                           font=("Segoe UI", 10))
+
+    # ==================================================================
+    #  DISDUBS
+    # ==================================================================
+    def _draw_disdubs_strip(self, cv, w, y0):
+        """Hinweis auf DisDubs im Menue, 56 px hoch ab y0."""
+        x0, x1 = 70, w - 70
+        bw = 180
+        round_rect(cv, x0, y0, x1, y0 + 56, r=16, fill=PANEL, outline=GOLD)
+        cv.create_text(x0 + 26, y0 + 18, anchor="w", text=t("dd_head"),
+                       fill=GOLD, font=("Segoe UI Semibold", 12))
+        cv.create_text(x0 + 26, y0 + 39, anchor="w", text=t("dd_sub"),
+                       fill=DIM, font=("Segoe UI", 10),
+                       width=x1 - x0 - bw - 70)
+        self._btn(x1 - 18 - bw, y0 + 12, bw, 32, t("dd_open"),
+                  self.open_disdubs, "promo")
+
+    def open_disdubs(self):
+        try:
+            webbrowser.open(DISDUBS_URL)
+        except Exception:
+            traceback.print_exc()
 
     # ==================================================================
     #  UPDATE
@@ -1643,6 +1684,8 @@ class Game(tk.Tk):
 
         self._btn(pad, 24, 150, 38, "‹  " + t("back_edit"),
                   self.back_to_stage, "flat", font=("Segoe UI", 11))
+        self._btn(w - pad - 240, 28, 240, 34, t("dd_finale"),
+                  self.open_disdubs, "promo")
         cv.create_text(w / 2, 46, text=t("finale"), fill=TXT,
                        font=("Segoe UI Black", 26))
         done = sum(1 for l in self.pack.lines
