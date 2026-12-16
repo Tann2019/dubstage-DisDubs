@@ -7,6 +7,19 @@ versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Merged upstream 1.3.1 and 1.3.2 (xmrius/dubstage).**
+- **DubStage recordings no longer lose their first half second.** The
+  microphone now opens when the countdown starts, so warm-up and Bluetooth
+  profile switching happen before the line. Recording starts exactly on "Go!"
+  instead of 300 ms later, and the driver's input latency is taken into
+  account. An armed microphone is closed again when the countdown is cancelled
+  or the round is left.
+- **"Recognise from the audio" failed on every new install.** PyAV 19 dropped
+  an argument faster-whisper still passes. The audio is now decoded with the
+  app's own ffmpeg, and `requirements-transcription.txt` keeps PyAV below 19.
+
 ## [1.6.2] - 2026-10-03
 
 ### Changed
